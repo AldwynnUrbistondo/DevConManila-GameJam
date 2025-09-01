@@ -8,9 +8,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/MainMenu.unity
     guid: 31d26b0aec1ae1b419561b7b984ff72f
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Gameplay.unity
     guid: eee69ba6e2ad90f43bad09e16958df89
+  - enabled: 1
+    path: Assets/Scenes/GameplayAndroid.unity
+    guid: 6497f7933c940c944bbe7fb24ec0e54e
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

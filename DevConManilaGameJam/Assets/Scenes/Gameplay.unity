@@ -674,7 +674,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 16777215
+    rgba: 4294967295
   m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -5332,7 +5332,6 @@ MonoBehaviour:
   numOfBossEnemies: 0
   addMeleeEnemies: 0
   addRangeEnemies: 0
-  addBossEnemies: 0
   hpMultiplier: 0
   damageMultiplier: 0
   coinMultiplier: 0
@@ -10300,10 +10299,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2126090798}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -420.9}
-  m_SizeDelta: {x: 100.1704, y: 25.7907}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 0, y: 39.2}
+  m_SizeDelta: {x: 100.1704, y: 25.79071}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!95 &1371632650
 Animator:
@@ -15781,7 +15780,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.0064086914, y: 0.07614136}
+  m_AnchoredPosition: {x: -0.0063476562, y: 0.076171875}
   m_SizeDelta: {x: -557.58, y: -313.86}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2102398766

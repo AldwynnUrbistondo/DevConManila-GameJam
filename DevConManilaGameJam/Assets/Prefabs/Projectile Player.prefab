@@ -170,6 +170,8 @@ MonoBehaviour:
   target: {fileID: 0}
   damage: 0
   direction: {x: 0, y: 0}
+  hitParticle: {fileID: 8396501311863748346, guid: 5d1c4a80699f80e4b91d5773fd52684e, type: 3}
+  numOfParticles: 5
 --- !u!96 &1592108432738711961
 TrailRenderer:
   serializedVersion: 3

@@ -7,7 +7,8 @@ public class SpawnManager : MonoBehaviour
 {
     [HideInInspector] AudioManager am;
     public Animator timeBreak;
-    public Animator cycleBreak;
+    public Animator waveInfo;
+    public TextMeshProUGUI waveInfoText;
     public GameManager gameManager;
     public int wave;
     public TextMeshProUGUI waveText;
@@ -89,12 +90,15 @@ public class SpawnManager : MonoBehaviour
                 canSpawnRemainingEnemies = false;
                 endWave = true;
 
+                waveInfoText.text = $"Wave {wave} Cleared!";
                 if (wave % 10 == 0)
                 {
                     timeBreak.Play("TimeBreak");
-                    cycleBreak.Play("CycleBreak");
+                    waveInfoText.text = "Cycle Broken!\nNext Cycle Incoming!";
+
                     am.PlaySound(SoundType.TimeStop);
                 }
+                waveInfo.Play("CycleBreak");
 
                 CalculateNextWave();
                 StartWave();

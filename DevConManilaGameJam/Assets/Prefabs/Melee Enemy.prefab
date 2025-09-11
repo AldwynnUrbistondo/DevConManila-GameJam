@@ -338,6 +338,8 @@ MonoBehaviour:
   coinDrop: 3
   isFacingRight: 1
   healthBarCanvas: {fileID: 2070160590412746252}
+  damageCanvas: {fileID: 715822063024363115, guid: a4bf54321c92e0646a4a1fb3fb7508b5, type: 3}
+  isWalking: 0
   attackDistance: 2
 --- !u!95 &1362636583362910269
 Animator:

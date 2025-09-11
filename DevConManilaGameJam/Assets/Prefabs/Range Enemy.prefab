@@ -337,6 +337,8 @@ MonoBehaviour:
   coinDrop: 3
   isFacingRight: 1
   healthBarCanvas: {fileID: 486418194196619634}
+  damageCanvas: {fileID: 715822063024363115, guid: a4bf54321c92e0646a4a1fb3fb7508b5, type: 3}
+  isWalking: 0
   attackDistance: 5
   projectilePrefab: {fileID: 5820363148425120631, guid: 9ad9346b83defcc469217ba0c7f71037, type: 3}
   firePoint: {fileID: 7166254034971319916}

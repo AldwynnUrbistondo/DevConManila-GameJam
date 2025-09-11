@@ -25,6 +25,7 @@ public class EnemyProjectile : Projectile
         if (playerStats != null)
         {
             playerStats.TakeDamage(damage);
+            SpawnParticle();
             Destroy(gameObject);
         }
 

@@ -87,7 +87,7 @@ GameObject:
   m_Layer: 0
   m_Name: Firepoint
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -120,7 +120,7 @@ GameObject:
   - component: {fileID: 346631389854449811}
   - component: {fileID: 4273921645229152310}
   - component: {fileID: 3795129428080718656}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Boss Enemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -233,8 +233,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.3729409, y: 0}
-  m_Size: {x: 1.7458819, y: 2}
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 2.32, y: 2}
   m_Direction: 0
 --- !u!50 &346631389854449811
 Rigidbody2D:
@@ -315,6 +315,7 @@ MonoBehaviour:
   coinDrop: 25
   isFacingRight: 1
   healthBarCanvas: {fileID: 6190955984243326473}
+  damageCanvas: {fileID: 715822063024363115, guid: a4bf54321c92e0646a4a1fb3fb7508b5, type: 3}
   isWalking: 0
   attackDistance: 6
   projectilePrefab: {fileID: 7941422287779468028, guid: d7270a1e26fdd054aace7d2c492f8b48, type: 3}

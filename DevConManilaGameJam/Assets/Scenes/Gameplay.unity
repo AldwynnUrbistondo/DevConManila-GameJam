@@ -596,7 +596,7 @@ GameObject:
   - component: {fileID: 37793952}
   - component: {fileID: 37793951}
   m_Layer: 5
-  m_Name: Cycle Break
+  m_Name: Wave Info Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -674,7 +674,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 16777215
+    rgba: 4294967295
   m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -789,7 +789,7 @@ GameObject:
   - component: {fileID: 73086057}
   - component: {fileID: 73086056}
   - component: {fileID: 73086055}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Boundary
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2141,6 +2141,8 @@ MonoBehaviour:
   laserPetLevel: 0
   cryoPetLevel: 0
   energyWavePetLevel: 0
+  lerpCoins: 0
+  lerpDuration: 1
 --- !u!1 &269494717
 GameObject:
   m_ObjectHideFlags: 0
@@ -2578,14 +2580,13 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1246179359}
+  m_Children: []
   m_Father: {fileID: 2126090798}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 157, y: -107.2}
-  m_SizeDelta: {x: 170.907, y: 39.9461}
+  m_AnchoredPosition: {x: 75.20868, y: -107.2}
+  m_SizeDelta: {x: 7.3244, y: 39.9461}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &314688031
 MonoBehaviour:
@@ -2650,7 +2651,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -4557,7 +4558,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1267415703
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: e5a6388c92c74f9449e860a058dc13f7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -5311,7 +5312,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   timeBreak: {fileID: 2069702891}
-  cycleBreak: {fileID: 37793951}
+  waveInfo: {fileID: 37793951}
+  waveInfoText: {fileID: 37793952}
   gameManager: {fileID: 534487955}
   wave: 15
   waveText: {fileID: 438706621}
@@ -5332,7 +5334,6 @@ MonoBehaviour:
   numOfBossEnemies: 0
   addMeleeEnemies: 0
   addRangeEnemies: 0
-  addBossEnemies: 0
   hpMultiplier: 0
   damageMultiplier: 0
   coinMultiplier: 0
@@ -5439,7 +5440,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1267415703
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 1a86c4b0753e762429dc63810ff516c7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -5859,7 +5860,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1267415703
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: e5a6388c92c74f9449e860a058dc13f7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -6111,7 +6112,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1267415703
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: e5a6388c92c74f9449e860a058dc13f7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -9816,7 +9817,7 @@ GameObject:
   - component: {fileID: 1246179361}
   - component: {fileID: 1246179360}
   m_Layer: 5
-  m_Name: Image
+  m_Name: Coin Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9834,11 +9835,11 @@ RectTransform:
   m_LocalScale: {x: 0.4015332, y: 0.4015332, z: 0.4015332}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 314688030}
+  m_Father: {fileID: 2126090798}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -195.89995, y: 0.000030517578}
+  m_AnchoredPosition: {x: -753.44653, y: 118.15216}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1246179360
@@ -11804,7 +11805,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1267415703
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 1a86c4b0753e762429dc63810ff516c7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -12121,7 +12122,7 @@ GameObject:
   - component: {fileID: 1603500097}
   - component: {fileID: 1603500096}
   - component: {fileID: 1603500095}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Boundary
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13675,7 +13676,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 4
+  m_Constraints: 6
 --- !u!212 &1811713155
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -13795,6 +13796,9 @@ MonoBehaviour:
   movementSpeed: 4
   isFacingRight: 1
   anim: {fileID: 0}
+  dashForce: 20
+  dashDuration: 0.1
+  dashCooldown: 1
 --- !u!114 &1811713159
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13836,6 +13840,7 @@ MonoBehaviour:
   shop: {fileID: 0}
   hpToRegen: 0
   isPlayerDead: 0
+  damageCanvas: {fileID: 715822063024363115, guid: a4bf54321c92e0646a4a1fb3fb7508b5, type: 3}
 --- !u!95 &1811713160
 Animator:
   serializedVersion: 7
@@ -16299,6 +16304,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1246179359}
   - {fileID: 314688030}
   - {fileID: 438706620}
   - {fileID: 1371632649}
@@ -16407,7 +16413,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1267415703
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 1a86c4b0753e762429dc63810ff516c7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

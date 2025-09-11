@@ -11,6 +11,7 @@ public class ProjectileIce : Projectile
 
             enemy.isFrozen = true;
             damageable.TakeDamage(damage);
+            SpawnParticle();
             Destroy(gameObject);
 
 

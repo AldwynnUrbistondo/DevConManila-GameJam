@@ -7,6 +7,8 @@ public class Projectile : MonoBehaviour
     public Transform target;
     public float damage;
     public Vector2 direction;
+    public GameObject hitParticle;
+    public int numOfParticles = 5;
 
     public virtual void Awake()
     {
@@ -36,9 +38,28 @@ public class Projectile : MonoBehaviour
         if (damageable != null)
         {
             damageable.TakeDamage(damage);
+            SpawnParticle();
             Destroy(gameObject);
         }
 
+    }
+
+    public void SpawnParticle()
+    {
+        if (hitParticle != null)
+        {
+            for (int i = 0; i < numOfParticles; i++)
+            {
+                GameObject particle = Instantiate(hitParticle, transform.position, Quaternion.identity);
+                SpriteRenderer particleSR = particle.GetComponent<SpriteRenderer>();
+                particleSR.color = GetComponent<SpriteRenderer>().color;
+                Rigidbody2D particleRB = particle.GetComponent<Rigidbody2D>();
+                float randomX = Random.Range(-10f, 11f);
+                float randomY = Random.Range(-10f, 11f);
+                particleRB.linearVelocity = new Vector2(randomX, randomY);
+                Destroy(particle, 0.5f);
+            }
+        }
     }
 
 

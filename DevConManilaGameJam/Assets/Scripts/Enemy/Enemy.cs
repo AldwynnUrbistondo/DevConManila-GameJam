@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 
 public class Enemy : MonoBehaviour, IDamageable
@@ -29,6 +30,7 @@ public class Enemy : MonoBehaviour, IDamageable
     [HideInInspector] public bool isFacingRight = true;
 
     public Transform healthBarCanvas;
+    public GameObject damageCanvas;
 
     public bool isWalking = false;
 
@@ -83,6 +85,7 @@ public class Enemy : MonoBehaviour, IDamageable
         {
             currentHealth -= damage;
             currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+            DamageText(damage);
 
             am.PlaySound(SoundType.PlayerHitEnemy);
             StartCoroutine(HitColor());
@@ -114,7 +117,7 @@ public class Enemy : MonoBehaviour, IDamageable
         am.PlaySound(SoundType.EnemyDeath);
         Collider2D col = GetComponent<Collider2D>();
         ShopManager shop = FindAnyObjectByType<ShopManager>();
-        shop.coins += coinDrop;
+        shop.AddCoins(coinDrop);
         shop.UpdateButtonState();
 
         if (col != null)
@@ -147,6 +150,7 @@ public class Enemy : MonoBehaviour, IDamageable
         }
     }
 
+    #region Attack
     public virtual bool TargetInRange()
     {
         return false;
@@ -156,6 +160,7 @@ public class Enemy : MonoBehaviour, IDamageable
     {
         yield return null;
     }
+    #endregion
 
     IEnumerator HitColor()
     {
@@ -204,5 +209,36 @@ public class Enemy : MonoBehaviour, IDamageable
             sprite.color = Color.Lerp(colorB, colorA, t);
             yield return null;
         }
+    }
+
+    void DamageText(float damage)
+    {
+        GameObject canvas = Instantiate(damageCanvas, transform.position, Quaternion.identity);
+        TextMeshProUGUI damageText = canvas.GetComponentInChildren<TextMeshProUGUI>();
+        damageText.text = "-" + damage.ToString();
+        Destroy(canvas.gameObject, 0.6f);
+
+        StartCoroutine(AnimateText(canvas.transform));
+    }
+
+    IEnumerator AnimateText(Transform canvasTransform)
+    {
+        Vector3 startPos = canvasTransform.position;
+        Vector3 endPos = startPos + new Vector3(0, 0.5f, 0);
+        float duration = 0.5f;
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            if (canvasTransform != null)
+            {
+                canvasTransform.position = Vector3.Lerp(startPos, endPos, elapsed / duration);
+            }
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+
     }
 }

@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using System;
+using System.Collections;
 
 public class ShopManager : MonoBehaviour
 {
@@ -72,6 +72,11 @@ public class ShopManager : MonoBehaviour
     public int cryoPetLevel;
     public int energyWavePetLevel;
 
+    [Header("Coin Variables")]
+    [HideInInspector] public float lerpCoins;
+    public float lerpDuration;
+    private float lerpTime = 0f;
+
     private void Start()
     {
         LoadData();
@@ -90,6 +95,11 @@ public class ShopManager : MonoBehaviour
         cryoPetStats.UpdateStats();
         energyWavePetStats.UpdateStats();
 
+    }
+
+    private void Update()
+    {
+        CoinLerp();
     }
 
 
@@ -331,4 +341,78 @@ public class ShopManager : MonoBehaviour
         energyWavePetLevel = PlayerPrefs.GetInt("Energy Wave Pet Level");
 
     }
+
+    #region Coin Text Functions
+    public void AddCoins(int addCoins)
+    {
+        coins += addCoins;
+        lerpTime = 0;
+        StartCoroutine(AddCoinColorChange());
+        StartCoroutine(SizeLerp());
+    }
+
+    void CoinLerp()
+    {
+        if (lerpTime < lerpDuration)
+        {
+            lerpTime += Time.deltaTime; // Increase lerp timer
+            lerpCoins = Mathf.Lerp(lerpCoins, coins, lerpTime / lerpDuration); // Lerp from 0 to targetScore
+            coinsText.text = lerpCoins.ToString("0");
+        }
+        else
+        {
+            coinsText.text = coins.ToString("0");
+        }
+    }
+
+    IEnumerator AddCoinColorChange()
+    {
+        Color colorA = Color.white;
+        Color colorB = Color.green;
+        Color colorC = Color.yellow;
+        float colorT = 0;
+
+        while (colorT < 1)
+        {
+            colorT += Time.deltaTime / 0.2f;
+            coinsText.color = Color.Lerp(colorC, colorB, colorT);
+            yield return null;
+        }
+
+        colorT = 0;
+
+        while (colorT < 1)
+        {
+            colorT += Time.deltaTime / 1f;
+            coinsText.color = Color.Lerp(colorB, colorA, colorT);
+            yield return null;
+        }
+    }
+
+    IEnumerator SizeLerp()
+    {
+        float val = 1f;
+        float sizeA = 1f;
+        float sizeB = 1.25f;
+        float t = 0;
+
+        while (t < 1)
+        {
+            t += Time.deltaTime / 0.1f;
+            val = Mathf.Lerp(sizeA, sizeB, t);
+            coinsText.transform.localScale = new Vector3(val, val, val);
+            yield return null;
+        }
+
+        t = 0;
+
+        while (t < 1)
+        {
+            t += Time.deltaTime / 1f;
+            val = Mathf.Lerp(sizeB, sizeA, t);
+            coinsText.transform.localScale = new Vector3(val, val, val);
+            yield return null;
+        }
+    }
+    #endregion
 }

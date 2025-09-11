@@ -47,6 +47,8 @@ public class PlayerStats : MonoBehaviour
     public float hpToRegen = 0;
     public bool isPlayerDead = false;
 
+    public GameObject damageCanvas;
+
     private void Awake()
     {
         playerAttack = GetComponent<PlayerAttack>();
@@ -72,6 +74,7 @@ public class PlayerStats : MonoBehaviour
         {
             am.PlaySound(SoundType.EnemyHitPlayer);
             currentHealth -= damage;
+            DamageText(damage);
             StartCoroutine(HitColor());
         }
         if (currentHealth < 0)
@@ -220,4 +223,35 @@ public class PlayerStats : MonoBehaviour
         attackSpeed = stat;
     }
     #endregion
+
+    void DamageText(float damage)
+    {
+        GameObject canvas = Instantiate(damageCanvas, transform.position, Quaternion.identity);
+        TextMeshProUGUI damageText = canvas.GetComponentInChildren<TextMeshProUGUI>();
+        damageText.text = "-" + damage.ToString();
+        Destroy(canvas.gameObject, 0.6f);
+
+        StartCoroutine(AnimateText(canvas.transform));
+    }
+
+    IEnumerator AnimateText(Transform canvasTransform)
+    {
+        Vector3 startPos = canvasTransform.position;
+        Vector3 endPos = startPos + new Vector3(0, 0.5f, 0);
+        float duration = 0.5f;
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            if (canvasTransform != null)
+            {
+                canvasTransform.position = Vector3.Lerp(startPos, endPos, elapsed / duration);
+            }
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+
+    }
 }
